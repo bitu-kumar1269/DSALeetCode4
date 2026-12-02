@@ -1,21 +1,19 @@
 class Solution {
     public int longestSubarray(int[] nums) {
-        int zerocount = 0;
-        int maxlength = 0;
+        int i=0, j= 0;
+        int last_zero_index = -1;
         
-        int i = 0;
-        for(int j=0; j<nums.length; j++){
+        int maxlength = 0;
+
+        while(j < nums.length){
             if(nums[j] == 0){
-                zerocount++;
-            }
-            while(zerocount > 1){
-                if(nums[i] == 0){
-                    zerocount--;
-                }
-                i++;
+                i = last_zero_index +1;
+                last_zero_index = j;
             }
             maxlength = Math.max(maxlength, j-i);
+            j++;
         }
+        
         return maxlength;
     }
 }
