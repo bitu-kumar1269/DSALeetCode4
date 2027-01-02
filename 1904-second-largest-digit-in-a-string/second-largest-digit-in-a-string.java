@@ -3,15 +3,15 @@ class Solution {
         int second = -1;
         int max = -1;
         for(int i=0; i<s.length(); i++){
-            int digit = Character.digit(s.charAt(i), 10);
-            if(digit == -1){
-                continue;
-            }
-            if(digit > max){
-                second = max;
-                max = digit;
-            }else if(digit < max && digit > second){
-                second = digit;
+            char ch = s.charAt(i);
+            if(Character.isDigit(ch)){
+                int digit = ch - '0';
+                if(digit > max){
+                    second = max;
+                    max = digit;
+                }else if(digit < max && digit > second){
+                    second = digit;
+                }
             }
         }
         return second;
